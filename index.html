@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Technologies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link  rel="stylesheet"  href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+    <style>
+        /* Compatibilidad con navegadores antiguos */
+        .menu-item {
+            position: relative;
+            font-size: 16px;
+            font-weight: 500;
+            -webkit-transition: color 0.3s ease-in-out, -webkit-transform 0.3s ease-in-out;
+            -moz-transition: color 0.3s ease-in-out, -moz-transform 0.3s ease-in-out;
+            -ms-transition: color 0.3s ease-in-out, -ms-transform 0.3s ease-in-out;
+            -o-transition: color 0.3s ease-in-out, -o-transform 0.3s ease-in-out;
+            transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .menu-item:hover {
+            color: #a855f7; /
+        }
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background-color: #a855f7;
+            bottom: 0;
+            left: 0;
+            -webkit-transition: width 0.3s ease-in-out;
+            -moz-transition: width 0.3s ease-in-out;
+            -ms-transition: width 0.3s ease-in-out;
+            -o-transition: width 0.3s ease-in-out;
+            transition: width 0.3s ease-in-out;
+        }
+        .menu-item:hover::after {
+            width: 100%;
+        }
+    
+        /* Transiciones generales */
+        nav {
+            -webkit-animation: fadeIn 1s ease-in-out;
+            -moz-animation: fadeIn 1s ease-in-out;
+            -ms-animation: fadeIn 1s ease-in-out;
+            -o-animation: fadeIn 1s ease-in-out;
+            animation: fadeIn 1s ease-in-out;
+        }
+    
+        @-webkit-keyframes fadeIn {
+            from {
+                opacity: 0;
+                -webkit-transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                -webkit-transform: translateY(0);
+            }
+        }
+    
+        @-moz-keyframes fadeIn {
+            from {
+                opacity: 0;
+                -moz-transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                -moz-transform: translateY(0);
+            }
+        }
+    
+        @-ms-keyframes fadeIn {
+            from {
+                opacity: 0;
+                -ms-transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                -ms-transform: translateY(0);
+            }
+        }
+    
+        @-o-keyframes fadeIn {
+            from {
+                opacity: 0;
+                -o-transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                -o-transform: translateY(0);
+            }
+        }
+    
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    
+        /* Carrusel */
+        .carousel {
+            display: flex;
+            -webkit-animation: carousel 30s linear infinite;
+            -moz-animation: carousel 30s linear infinite;
+            -ms-animation: carousel 30s linear infinite;
+            -o-animation: carousel 30s linear infinite;
+            animation: carousel 30s linear infinite;
+            width: 100%;
+        }
+    
+        .carousel img {
+            width: 150px;
+            height: auto;
+            margin: 0 20px;
+            flex-shrink: 0;
+        }
+    
+        @-webkit-keyframes carousel {
+            0% {
+                -webkit-transform: translateX(0);
+            }
+            100% {
+                -webkit-transform: translateX(-100%);
+            }
+        }
+    
+        @-moz-keyframes carousel {
+            0% {
+                -moz-transform: translateX(0);
+            }
+            100% {
+                -moz-transform: translateX(-100%);
+            }
+        }
+    
+        @-ms-keyframes carousel {
+            0% {
+                -ms-transform: translateX(0);
+            }
+            100% {
+                -ms-transform: translateX(-100%);
+            }
+        }
+    
+        @-o-keyframes carousel {
+            0% {
+                -o-transform: translateX(0);
+            }
+            100% {
+                -o-transform: translateX(-100%);
+            }
+        }
+    
+        @keyframes carousel {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+    
+</head>
+<body class="bg-white m-0 p-0">
+    <!-- Navegación -->
+    <nav class="bg-black shadow-lg fixed top-0 left-0 w-full z-50">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="flex justify-between">
+            <div class="flex space-x-7">
+              <div class="flex items-center py-4">
+                <span class="font-semibold text-purple-600 text-lg">Cloud Tech</span>
+              </div>
+              <!-- Menú -->
+              <div class="hidden md:flex items-center text-white space-x-1">
+                <a href="#inicio" class="menu-item py-4 px-2 transition duration-300 ease-in-out transform hover:scale-110 hover:text-purple-500">
+                  Inicio
+                </a>
+                <a href="#historia" class="menu-item py-4 px-2 transition duration-300 ease-in-out transform hover:scale-110 hover:text-purple-500">
+                  Historia
+                </a>
+                <a href="#tipos" class="menu-item py-4 px-2 transition duration-300 ease-in-out transform hover:scale-110 hover:text-purple-500">
+                  Tipos
+                </a>
+                <a href="#galeria" class="menu-item py-4 px-2 transition duration-300 ease-in-out transform hover:scale-110 hover:text-purple-500">
+                  Galería
+                </a>
+                <a href="#aplicaciones" class="menu-item py-4 px-2 transition duration-300 ease-in-out transform hover:scale-110 hover:text-purple-500">
+                  Aplicaciones
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+    <!-- Primer bloque -->
+<div id="inicio" class="w-screen h-screen flex">
+    <!-- Texto en la mitad izquierda -->
+    <div class="w-1/2 flex items-center justify-center bg-white">
+      <h1 class="text-7xl font-bold ml-8 text-purple-900">
+        Explora el mundo con la tecnología Cloud
+      </h1>
+    </div>
+  
+    <!-- Slider en la mitad derecha -->
+    <div class="w-1/2 h-full">
+      <div class="swiper mySwiper w-full h-full">
+        <div class="swiper-wrapper">
+          <!-- Slides -->
+          <div class="swiper-slide">
+            <img src="img/principal.jpg" alt="Slide 1" class="w-full h-full object-cover">
+          </div>
+          <div class="swiper-slide">
+            <img src="img/principal2.jpg" alt="Slide 2" class="w-full h-full object-cover">
+          </div>
+          <div class="swiper-slide">
+            <img src="img/principal3.jpg" alt="Slide 3" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <!-- Botones de navegación -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <!-- Paginación -->
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Segundo bloque -->
+    <div id="historia" class="bg-black text-white py-16">
+        <div class="container mx-auto px-4 flex flex-col items-center justify-center"><br>
+            <h1 class="text-6xl font-bold text-green-400 mb-4">Cloud y su historia</h1><br><br><br>
+            <p class="text-lg text-center mb-8">Imagina un mundo donde puedes acceder a tus datos, aplicaciones y herramientas desde cualquier lugar, a cualquier hora. La computación en la nube no solo transforma la manera en que almacenamos información, sino que impulsa la innovación en negocios, educación y la vida cotidiana.</p>
+            <p class="text-lg text-center mb-8">Desde servicios de almacenamiento hasta potentes plataformas de desarrollo, el cloud es el motor detrás de las empresas más exitosas y las tecnologías más avanzadas. Investigar sobre este tema te permitirá estar un paso adelante en un mundo digital en constante evolución.</p>
+            <p class="text-lg text-center mb-8">¡Adéntrate en el fascinante universo de la nube y descubre cómo está cambiando nuestras vidas para siempre!</p> <br>
+            <a href="#tipos" class="bg-green-400 text-black font-bold py-3 px-6 rounded-full hover:bg-green-500 transition-colors duration-300">Quiero averiguar más!</a>
+        </div>
+    </div>
+
+<!-- Carrusel -->
+<div class="bg-green-400 py-16">
+    <div class="container mx-auto px-4">
+        <div class="carousel overflow-hidden">
+            <div class="flex">
+                <img src="icons/google-drive.png" alt="Google Drive Logo" class="w-20 h-20 mx-4">
+                <img src="icons/amazon-web-services.png" alt="AWS Logo" class="w-20 h-20 mx-4">
+                <img src="icons/dropbox.png" alt="Dropbox Logo" class="w-20 h-20 mx-4">
+                <img src="icons/google-cloud-platform.png" alt="Company Logo 4" class="w-20 h-20 mx-4">
+                <img src="icons/ibm-watson.png" alt="Company Logo 5" class="w-20 h-20 mx-4">
+                <img src="icons/icloud.png" alt="Company Logo 6" class="w-20 h-20 mx-4">
+                <img src="icons/microsoft-azure-storage-explorer.png" alt="Company Logo 7" class="w-20 h-20 mx-4">
+                <img src="icons/onedrive.png" alt="Company Logo 1" class="w-20 h-20 mx-4">
+                <img src="icons/google-drive.png" alt="Company Logo 1" class="w-20 h-20 mx-4">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Sección Tipos -->
+    <section id="tipos" class="py-12 bg-black">
+        <div class="max-w-6xl mx-auto px-4"><br>
+            <h1 class="text-3xl font-bold mb-8 text-purple-600 text-center">Tipos de Cloud</h1><br>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <h3 class="text-xl font-bold mb-4">IaaS</h3>
+                    <p class="mt-2">IaaS permite a las empresas acceder a servidores, almacenamiento y redes sin necesidad de invertir en hardware físico. Este modelo es ideal para organizaciones que necesitan escalabilidad y flexibilidad en sus operaciones.</p>
+                    <p class="mt-2">Ejemplos de IaaS incluyen Amazon Web Services (AWS), Microsoft Azure y Google Cloud Platform, que ofrecen soluciones avanzadas para empresas de todos los tamaños.</p>
+                    <img src="img/tipo1.jpg" alt="Imagen 1" class="rounded-lg shadow-lg mt-4">
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <h3 class="text-xl font-bold mb-4">PaaS</h3>
+                    <p class="mt-2">Con PaaS, los desarrolladores pueden concentrarse en escribir código sin preocuparse por la gestión del sistema operativo, servidores o infraestructura. Esto acelera el tiempo de desarrollo y reduce costos.</p>
+                    <p class="mt-2">Ejemplos populares de PaaS incluyen Heroku, Google App Engine y Microsoft Azure App Services, que brindan herramientas integradas para el despliegue y escalabilidad de aplicaciones.</p>
+                    <img src="img/tipo2.jpg" alt="Imagen 2" class="rounded-lg shadow-lg mt-4">
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                    <h3 class="text-xl font-bold mb-4">SaaS</h3>
+                    <p class="mt-2">SaaS permite a los usuarios acceder a aplicaciones sin necesidad de instalarlas en sus dispositivos. Todo se ejecuta en la nube, lo que facilita el uso y mantenimiento del software.</p>
+                    <p class="mt-2">Ejemplos comunes de SaaS incluyen Google Workspace (antes G Suite), Microsoft 365, Dropbox, y Slack, que ofrecen soluciones prácticas para negocios y usuarios finales.</p>
+                    <br><img src="img/tipo3.jpg" alt="Imagen 3" class="rounded-lg shadow-lg mt-4">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Sección Galería -->
+    <div id="galeria" class="bg-black py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-8">Un poco más de Cloud</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <img src="img/galeria1.jpg" alt="Imagen 1" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:rotate-6 hover:skew-x-3 hover:scale-105">
+                </div>
+                <div>
+                    <img src="img/galeria2.jpg" alt="Imagen 2" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:-rotate-6 hover:skew-x-3 hover:scale-105">
+                </div>
+                <div>
+                    <img src="img/galeria3.jpg" alt="Imagen 3" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:rotate-6 hover:-skew-x-3 hover:scale-105">
+                </div>
+                <div>
+                    <img src="img/galeria4.jpg" alt="Imagen 4" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:-rotate-6 hover:-skew-x-3 hover:scale-105">
+                </div>
+                <div>
+                    <img src="img/galeria5.jpg" alt="Imagen 5" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:rotate-6 hover:skew-x-3 hover:scale-105">
+                </div>
+                <div>
+                    <img src="img/galeria6.jpg" alt="Imagen 6" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:-rotate-6 hover:skew-x-3 hover:scale-105">
+                </div>
+                <div>
+                    <img src="img/galeria7.jpg" alt="Imagen 7" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:rotate-6 hover:-skew-x-3 hover:scale-105">
+                </div>
+                <div>
+                    <img src="img/galeria8.jpg" alt="Imagen 8" class="rounded-lg shadow-lg mb-2 transform transition duration-300 hover:-rotate-6 hover:skew-x-3 hover:scale-105">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<!--formulario-->
+<div id="aplicaciones" class="bg-gray-100 py-16">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+        <div class="w-full md:w-1/2 mb-8 md:mb-0">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/h4Af5bbFAq0?si=tr9CWkUmqrHXK8tg" 
+                        title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
+                        encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+                        class="rounded-lg shadow-lg w-full h-[400px] rounded-lg shadow-lg"
+            ></iframe>
+        </div>
+        <div class="w-full md:w-1/2 md:pl-8">
+            <h2 class="text-4xl font-bold text-purple-800 mb-4">Contáctanos</h2>
+            <form>
+                <div class="mb-4">
+                    <label for="name" class="block font-medium mb-1">Nombre</label>
+                    <input type="text" id="name" class="w-full border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring focus:border-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block font-medium mb-1">Correo electrónico</label>
+                    <input type="email" id="email" class="w-full border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring focus:border-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label for="message" class="block font-medium mb-1">Mensaje</label>
+                    <textarea id="message" rows="4" class="w-full border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring focus:border-blue-500" required></textarea>
+                </div>
+                <button type="submit" class="bg-purple-800 text-white font-medium py-2 px-4 rounded-md hover:bg-purple-500 transition-colors duration-300">Enviar</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<!--footer-->
+<footer class="bg-black text-green-400 py-8">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between">
+        <div>
+            <h3 class="text-lg font-medium mb-4">Sobre Nosotros</h3>
+            <p class="mb-2">Somos una pagina dedicada a informar sobre las tecnológias innovadoras.</p>
+            <p class="mb-2">Nuestra misión es transmitir la forma en que las tecnologia evoluciona y se conectan con nosotros.</p>
+        </div>
+        <div>
+            <h3 class="text-lg font-medium mb-4">Te podria interesar</h3>
+            <ul class="list-none">
+                <li class="mb-2"><a href="#" class="hover:text-gray-400 transition-colors duration-300">Computación en la Nube</a></li>
+                <li class="mb-2"><a href="#" class="hover:text-gray-400 transition-colors duration-300">Desarrollo de Aplicaciones</a></li>
+                <li class="mb-2"><a href="#" class="hover:text-gray-400 transition-colors duration-300">Análisis de Datos</a></li>
+                <li class="mb-2"><a href="#" class="hover:text-gray-400 transition-colors duration-300">Ciberseguridad</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-lg font-medium mb-4">Contáctanos</h3>
+            <p class="mb-2">Teléfono: +51 123456789</p>
+            <p class="mb-2">Email: oliver@utp.com</p>
+            <p class="mb-2">Dirección: 123 Calle de por Ahi, Ciudad, País</p>
+        </div>
+    </div>
+    <div class="container mx-auto px-4 mt-8 text-center">
+        <p>&copy; 2024 Oliver Ricalde Centeno. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+<script>
+  // Inicializar Swiper
+  const swiper = new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    spaceBetween: 10,
+    loop: true,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+  });
+</script>
+</body>
+</html>
